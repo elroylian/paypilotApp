@@ -35,7 +35,10 @@ public class Bill {
 
     @Column(name = "DUE_DATE", nullable = false)
     private LocalDate dueDate;
-
+    
+    @Column(name = "AMOUNT_DUE", precision = 10, scale = 2, nullable = false)
+    private BigDecimal amountDue;
+    
     @Column(name = "AMOUNT_TOTAL", precision = 10, scale = 2, nullable = false)
     private BigDecimal amountTotal;
 
@@ -137,8 +140,17 @@ public class Bill {
     public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
     }
+    
 
-    public BigDecimal getAmountTotal() {
+    public BigDecimal getAmountDue() {
+		return amountDue;
+	}
+
+	public void setAmountDue(BigDecimal amountDue) {
+		this.amountDue = amountDue;
+	}
+
+	public BigDecimal getAmountTotal() {
         return amountTotal;
     }
 

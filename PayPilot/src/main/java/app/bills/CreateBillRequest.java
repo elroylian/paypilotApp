@@ -9,6 +9,7 @@ public class CreateBillRequest {
     private String vendorName;
     private BillCategory category;
     private LocalDate dueDate;
+    private BigDecimal amountDue;
     private BigDecimal amountTotal;
     private String status;     // or BillStatus if you prefer
     private String frequency;  // or BillFrequency
@@ -29,7 +30,10 @@ public class CreateBillRequest {
     public LocalDate getDueDate() { return dueDate; }
     public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
 
-    public BigDecimal getAmountTotal() { return amountTotal; }
+    public BigDecimal getAmountDue() { return amountDue; }
+	public void setAmountDue(BigDecimal amountDue) { this.amountDue = amountDue; }
+	
+	public BigDecimal getAmountTotal() { return amountTotal; }
     public void setAmountTotal(BigDecimal amountTotal) { this.amountTotal = amountTotal; }
 
     public String getStatus() { return status; }
@@ -44,8 +48,8 @@ public class CreateBillRequest {
 
 /** 
  * Post request for creating bill
-	curl -X POST "http://localhost:9000/bills/create" -H "Content-Type: application/json" -d "{\"userId\":\"U001\",\"billName\":\"Supermarket Bill\",\"vendorName\":\"SP\",\"category\":\"GROCERIES\",\"dueDate\":\"2026-02-15\",\"amountTotal\":1200.50,\"status\":\"UPCOMING\",\"frequency\":\"MONTHLY\",\"notes\":\"Pay before due date\"}"
-	curl -X POST "http://localhost:9000/bills/create" -H "Content-Type: application/json" -d "{\"userId\":\"U001\",\"billName\":\"Student Loans\",\"vendorName\":\"SIT\",\"category\":\"DEBT_PAYMENTS\",\"dueDate\":\"2026-02-15\",\"amountTotal\":25000,\"status\":\"PARTIALLY_PAID\",\"frequency\":\"NONE\",\"notes\":\"Pay before due date\"}"
+	curl -X POST "http://localhost:9000/bills/create" -H "Content-Type: application/json" -d "{\"userId\":\"U001\",\"billName\":\"Supermarket Bill\",\"vendorName\":\"SP\",\"category\":\"GROCERIES\",\"dueDate\":\"2026-02-15\",\"amountDue\":1200.50,\"amountTotal\":1200.50,\"status\":\"UPCOMING\",\"frequency\":\"MONTHLY\",\"notes\":\"Pay before due date\"}"
+	curl -X POST "http://localhost:9000/bills/create" -H "Content-Type: application/json" -d "{\"userId\":\"U001\",\"billName\":\"Student Loans\",\"vendorName\":\"SIT\",\"category\":\"DEBT_PAYMENTS\",\"dueDate\":\"2026-02-15\",\"amountDue\":25000,\"amountTotal\":25000,\"status\":\"PARTIALLY_PAID\",\"frequency\":\"NONE\",\"notes\":\"Pay before due date\"}"
 	INSERT Test User
 	
 INSERT INTO users (

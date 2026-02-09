@@ -108,7 +108,8 @@ export default function BillsMain() {
       const categoryOk = category === "" || category.includes(b.category);
       const statusOk = status === "" || status.includes(b.status);
       const dateOk = to === "" ? from === "" || from <= b.dueDate: from <= b.dueDate && to >= b.dueDate;
-      return categoryOk && statusOk && dateOk;
+	  const searchOk = search === "" || b.billName.toLowerCase().includes(search.toLowerCase()) || b.vendorName.toLowerCase().includes(search.toLowerCase());
+    return categoryOk && statusOk && dateOk && searchOk;
 
     })
 
@@ -148,13 +149,12 @@ export default function BillsMain() {
             style={{ width: "100%", padding: 8 }}
           >
             <option value="">All</option>
-            <option value="UTILITIES">Utilities</option>
-            <option value="RENT">Rent</option>
-            <option value="SUBSCRIPTIONS">Subscriptions</option>
+			<option value="DEBT_PAYMENTS">Debt</option>
+            <option value="HOUSE_RENT">House Rent</option>
             <option value="GROCERIES">Groceries</option>
-            <option value="DEBT">Debt</option>
-            <option value="INSURANCE">Insurance</option>
-            <option value="OTHERS">Others</option>
+			<option value="INTERNET_CHARGES">Internet Charges</option>
+			<option value="RETIREMENT_CHARGES">Retirement Charges</option>
+            <option value="CELL_PHONE_CHARGES">Cell Phone Charges</option>
           </select>
         </div>
 
@@ -220,7 +220,8 @@ export default function BillsMain() {
                 <th style={th}>Vendor</th>
                 <th style={th}>Category</th>
                 <th style={th}>Due Date</th>
-                <th style={th}>Amount</th>
+				<th style={th}>Amount Due</th>
+                <th style={th}>Amount Total</th>
                 <th style={th}>Status</th>
                 <th style={th}>Frequency</th>
                 <th style={th}>Actions</th>
@@ -240,6 +241,7 @@ export default function BillsMain() {
                     <td style={td}>{b.vendorName || "-"}</td>
                     <td style={td}>{b.category || "-"}</td>
                     <td style={td}>{formatDate(b.dueDate)}</td>
+					<td style={td}>{formatMoney(b.amountDue)}</td>
                     <td style={td}>{formatMoney(b.amountTotal)}</td>
                     <td style={td}>
                       <span
@@ -257,16 +259,16 @@ export default function BillsMain() {
                     <td style={td}>{b.frequency || "NONE"}</td>
                     <td style={td}>
                       <button
-                        onClick={() => alert(`TODO: Navigate to bill details: ${b.billId}`)}
+                        onClick={() => alert(`TODO: Snoozed bill details: ${b.billId}`)}
                         style={{ marginRight: 8 }}
                       >
-                        View
+                        Snooze
                       </button>
                       <button
-                        onClick={() => alert(`TODO: Navigate to edit: ${b.billId}`)}
+                        onClick={() => alert(`TODO: Paid bill details: ${b.billId}`)}
                         style={{ marginRight: 8 }}
                       >
-                        Edit
+                        Paid
                       </button>
                       <button onClick={() => handleDelete(b.billId)} style={{ color: "crimson" }}>
                         Delete
@@ -293,6 +295,7 @@ const th = {
 };
 
 const td = {
+textAlign: "left",
   padding: "10px 12px",
   fontSize: 13,
   color: "#111827",

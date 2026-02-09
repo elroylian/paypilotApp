@@ -42,6 +42,7 @@ public class BillServiceImplementation implements BillService{
         bill.setVendorName(req.getVendorName());
         bill.setCategory(req.getCategory());
         bill.setDueDate(req.getDueDate());
+        bill.setAmountDue(req.getAmountDue());
         bill.setAmountTotal(req.getAmountTotal());
         bill.setNotes(req.getNotes());
 
